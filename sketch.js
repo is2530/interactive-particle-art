@@ -21,6 +21,7 @@ let leftSound, rightSound;
 let leftPanNode, rightPanNode;
 let audioContextReady = false;
 let musicReady = false;
+let artworkContainer;
 
 function preload() {
   soundFormats('mp3');
@@ -98,7 +99,13 @@ function playBurstSound() {
 }
 
 function setup() { 
-  createCanvas(1280, 720); 
+  artworkContainer = document.getElementById('artwork');
+  const canvas = createCanvas(
+    Math.max(1, artworkContainer.clientWidth),
+    Math.max(1, artworkContainer.clientHeight)
+  );
+  canvas.parent(artworkContainer);
+  canvas.elt.setAttribute('aria-label', 'Interactive generative particle artwork / 인터랙티브 파티클 작품');
   background(255, 254, 250); 
 
   cols = floor(width / resolution) + 2; 
@@ -169,7 +176,10 @@ function mousePressed() {
 }
 
 function windowResized() { 
-  resizeCanvas(windowWidth, windowHeight); 
+  resizeCanvas(
+    Math.max(1, artworkContainer.clientWidth),
+    Math.max(1, artworkContainer.clientHeight)
+  );
   cols = floor(width / resolution) + 2; 
   rows = floor(height / resolution) + 2; 
   background(255, 254, 245); 

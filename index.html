@@ -1,18 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="달팽이관의 왈츠 / Waltz of the Cochlea. 음악과 움직임에 반응하는 인터랙티브 파티클 작품.">
+    <title>달팽이관의 왈츠 | 이서현</title>
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/addons/p5.sound.min.js"></script>
-    
-    
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta charset="utf-8" />
-
   </head>
   <body>
-    <main>
-    </main>
+    <div class="page-shell">
+      <aside class="story-panel">
+        <header class="work-heading">
+          <h1>
+            <span data-language-copy="ko">달팽이관의 왈츠</span>
+            <span data-language-copy="en" lang="en" hidden>Waltz of the Cochlea</span>
+          </h1>
+          <p class="artist-name">이서현</p>
+        </header>
+
+        <div class="language-switch" role="group" aria-label="Choose language / 언어 선택">
+          <button type="button" data-language-button="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-language-button="en" aria-pressed="false">English</button>
+        </div>
+
+        <div class="work-copy" data-language-copy="ko">
+          <section class="copy-section">
+            <h2>감각 출발점</h2>
+            <p>헤드폰을 끼고 음악을 감상할 때 귓속이 울리는 감각</p>
+          </section>
+          <section class="copy-section">
+            <h2>작품 설명</h2>
+            <p>헤드폰을 끼고 음악을 들을 때 느껴지는 고막의 울림과 귓속에서의 파동을 좋아합니다. 이 작품 속 파동(Creature)은 마우스로 클릭하면 터지고, 클릭하지 않으면 뭉쳐지며, 소리의 잔상을 남깁니다. 마우스를 좌우로 천천히 움직이면 낮과 밤의 음악 감상 차이를 이 Creature와 함께 느낄 수 있습니다.</p>
+          </section>
+          <section class="copy-section">
+            <h2>관람 안내</h2>
+            <p>헤드셋을 착용한 뒤, 화면을 한 번 클릭해 작품을 시작해보세요. 마우스를 좌우로 움직이고 중간중간 클릭해보세요. 움직임과 클릭에 따라 파동의 형태와 주변 환경이 달라집니다.</p>
+          </section>
+        </div>
+
+        <div class="work-copy" data-language-copy="en" lang="en" hidden>
+          <section class="copy-section">
+            <h2>Sensory starting point</h2>
+            <p>The sensation of sound resonating inside the ears while listening to music through headphones.</p>
+          </section>
+          <section class="copy-section">
+            <h2>About the work</h2>
+            <p>I am drawn to the eardrum's vibration and the waves felt inside the ears while listening through headphones. In this piece, the creatures burst when clicked and gather when left undisturbed, leaving echoes of sound behind. Move the mouse slowly from side to side to experience how the sound shifts between day and night.</p>
+          </section>
+          <section class="copy-section">
+            <h2>How to experience</h2>
+            <p>Put on your headphones, then click the artwork once to begin. Move the mouse from side to side and click occasionally. The waves and their surroundings change with your movement and clicks.</p>
+          </section>
+        </div>
+      </aside>
+
+      <main class="artwork-area">
+        <div class="interaction-labels" aria-label="Interaction controls / 작품 상호작용">
+          <span class="interaction-label">
+            <span data-language-copy="ko">마우스</span>
+            <span data-language-copy="en" lang="en" hidden>Mouse</span>
+          </span>
+          <span class="interaction-label">
+            <span data-language-copy="ko">사운드</span>
+            <span data-language-copy="en" lang="en" hidden>Sound</span>
+          </span>
+        </div>
+        <div id="artwork" class="artwork-stage" aria-label="인터랙티브 파티클 작품"></div>
+      </main>
+    </div>
+
+    <script>
+      const languageButtons = document.querySelectorAll("[data-language-button]");
+      const languageCopies = document.querySelectorAll("[data-language-copy]");
+
+      languageButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const language = button.dataset.languageButton;
+          document.documentElement.lang = language;
+          document.title = language === "ko"
+            ? "달팽이관의 왈츠 | 이서현"
+            : "Waltz of the Cochlea | 이서현";
+
+          languageCopies.forEach((copy) => {
+            copy.hidden = copy.dataset.languageCopy !== language;
+          });
+
+          languageButtons.forEach((option) => {
+            option.setAttribute("aria-pressed", String(option === button));
+          });
+        });
+      });
+    </script>
     <script src="sketch.js"></script>
   </body>
 </html>
